@@ -56,6 +56,14 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin-top:10px;line-hei
 .tags span{font-size:12.5px;padding:4px 10px;border-radius:6px;background:var(--card);border:1px solid var(--ln);color:#D6CEC0}
 .private{font-size:13px;color:var(--mu);margin-top:16px;font-style:italic}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.grid.two-col{grid-template-columns:1fr 1fr}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.prod .card{padding:28px}
+.prod h4{font-size:21px}
+.prod .who{font-size:13px;color:var(--ac);font-weight:600;margin-top:4px}
+.prod ul{list-style:none;margin-top:12px}
+.prod li{padding-left:20px;position:relative;margin-top:7px;font-size:14.5px;color:#D6CEC0}
+.prod li:before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:24px;transition:.2s}
 .card:hover{border-color:#4A4130;transform:translateY(-2px)}
 .card .ic{font-size:26px}
@@ -73,6 +81,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin-top:10px;line-hei
 .contact .cta{justify-content:center}
 footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:13px;text-align:center}
 @media(max-width:820px){
+ .prod,.grid.two-col{grid-template-columns:1fr}
  nav .links{display:none}
  .stats{grid-template-columns:repeat(2,1fr)}
  .feat,.two{grid-template-columns:1fr}
@@ -83,7 +92,7 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:1
 </style></head><body>
 
 <nav><div class="wrap"><b>Satyam<span>.</span></b>
-  <div class="links"><a href="#work">Work</a><a href="#built">Highlights</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div></div></nav>
+  <div class="links"><a href="#work">Work</a><a href="#clients">Clients</a><a href="#built">Highlights</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="pill"><i></i>Open to remote Python / backend / data roles</div>
@@ -95,7 +104,7 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:1
     <a class="btn" href="#contact">Contact</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>2</b><span>live products in production</span></div>
+    <div class="stat"><b>3</b><span>products shipped for real users</span></div>
     <div class="stat"><b>78%</b><span>periods beating NIFTY after my volatility filter</span></div>
     <div class="stat"><b>2.5 min → sec</b><span>background job speed-up</span></div>
     <div class="stat"><b>End to end</b><span>code, data, infra and app</span></div>
@@ -126,10 +135,35 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:1
     </div>
   </div>
 
-  <div class="grid" style="margin-top:70px">
-    <a class="card" href="https://automation.baxatraders.in" target="_blank" rel="noopener"><div class="ic">📺</div><h4>BAXA Automation ↗</h4><p>Business software for canteens: TV menu displays, admin panel and subscriptions. Built on Cloudflare Pages and D1, live within a few weeks.</p></a>
+  <div class="grid two-col" style="margin-top:70px">
     <div class="card"><div class="ic">📈</div><h4>Research &amp; backtesting</h4><p>Python pipelines on 2022–2026 market data, with honest results after costs. A volatility filter moved "beat NIFTY" periods from 70% to <span class="num">78%</span>.</p></div>
     <div class="card"><div class="ic">📱</div><h4>Android app</h4><p>BAXA's Android app with push alerts that work even when the app is closed, built and released through GitHub Actions.</p></div>
+  </div>
+</div></section>
+
+<section id="clients"><div class="wrap">
+  <div class="kick">More products &amp; client work</div>
+  <h2>Software for real businesses</h2>
+  <p class="sub">Beyond trading, I build practical tools for small businesses: things owners and staff use every day.</p>
+  <div class="prod">
+    <div class="card"><div class="ic">📺</div><h4>BAXA Automation · Canteen Menu TV</h4><div class="who">Live for Sudhakar canteen · <a href="https://automation.baxatraders.in" target="_blank" rel="noopener">automation.baxatraders.in ↗</a></div>
+      <p>Canteens show their weekly menu on a TV. Instead of typing it, the owner just uploads a photo or PDF of the printed menu.</p>
+      <ul>
+        <li><b>AI menu scanning:</b> Gemini reads the printed weekly table and turns it into structured dishes by day and category</li>
+        <li>Runs two reads in parallel and merges them, because a single read missed about 1 dish in 57</li>
+        <li>Generates animated menu videos for the TV in the browser, with themes and food photos</li>
+        <li>Accounts, admin panel and online payments on Cloudflare Pages Functions + D1, at ₹0 running cost</li>
+      </ul>
+      <div class="tags"><span>JavaScript</span><span>Cloudflare Pages</span><span>D1 (SQLite)</span><span>Gemini API</span><span>Payments</span></div></div>
+    <div class="card"><div class="ic">🧾</div><h4>Shivam Computers · Billing &amp; GST</h4><div class="who">Built for a printer &amp; computer shop</div>
+      <p>A complete billing and business app for a small Indian shop, made to be simple for the owner and right for the accountant.</p>
+      <ul>
+        <li><b>GST invoices</b> with CGST/SGST/IGST and PDF printing</li>
+        <li>Customer ledgers, payments, stock, purchases and expenses</li>
+        <li>Printer repairs and printer rentals tracking, daily closing, reports and backups</li>
+        <li>Runs on the shop PC with one double-click, plus an Android app</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>React + TypeScript</span><span>ReportLab</span><span>pytest · Playwright</span></div></div>
   </div>
 </div></section>
 
@@ -148,10 +182,10 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:1
   <h2>What I work with every day</h2>
   <p class="sub">Strongest in Python backend and data work: building APIs, processing data and making slow things fast.</p>
   <div class="two">
-    <div class="stack"><h4>Languages &amp; backend</h4><div class="tags"><span class="hi">Python</span><span class="hi">FastAPI</span><span>JavaScript</span><span>MongoDB</span><span>WebSockets</span><span>REST APIs</span></div></div>
+    <div class="stack"><h4>Languages &amp; backend</h4><div class="tags"><span class="hi">Python</span><span class="hi">FastAPI</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>MongoDB</span><span>SQLAlchemy</span><span>WebSockets</span><span>REST APIs</span></div></div>
     <div class="stack"><h4>Data</h4><div class="tags"><span class="hi">pandas</span><span class="hi">NumPy</span><span>Backtesting</span><span>Evaluation pipelines</span></div></div>
     <div class="stack"><h4>Infra &amp; DevOps</h4><div class="tags"><span>Docker</span><span>AWS</span><span>Caddy</span><span>Cloudflare Pages + D1</span><span>GitHub Actions</span><span>Linux</span></div></div>
-    <div class="stack"><h4>Frontend, automation &amp; AI</h4><div class="tags"><span>React</span><span>Vite</span><span>Playwright</span><span>AI coding tools</span></div></div>
+    <div class="stack"><h4>Frontend, automation &amp; AI</h4><div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Playwright</span><span>Gemini API</span><span>AI coding tools</span></div></div>
   </div>
 </div></section>
 
